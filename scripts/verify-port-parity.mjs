@@ -62,7 +62,7 @@ function pyFold(s) {
   return spaced.split(/\s+/).filter(Boolean).join(' ');
 }
 function pyIsVietnamese(s) {
-  return new RegExp(`[${D_UP}${D_LOW}\u1ea0-\u1ef9]`, 'u').test(s);
+  return new RegExp(`[${D_UP}${D_LOW}\u1ea0-\u1ef9]`, 'u').test(pyNormalize(s));
 }
 
 const PY_IMPLS = {

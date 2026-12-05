@@ -285,7 +285,8 @@ honest about what it covers.
   details and the other boundaries are in the
   [package README](./packages/vn-collate-ts/README.md#known-limitations).
 - **`isVietnamese` is a character heuristic, not a language detector.**
-  `Nguyen`, `Tran` and `Le` are pure ASCII and return `false`.
+  `Nguyen`, `Tran` and `Le` are pure ASCII and return `false`. Canonically
+  equivalent inputs (like composed and decomposed `Nguyễn`) give the same result.
 - **`deaccent` applies to all Unicode.** `café` → `cafe`. That is intentional:
   it uses NFD, not NFKD, so compatibility characters like the `ﬁ` ligature
   survive. NFKD would silently rewrite English text.

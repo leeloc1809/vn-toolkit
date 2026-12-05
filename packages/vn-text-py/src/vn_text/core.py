@@ -181,6 +181,7 @@ def fold(text: str) -> str:
 def is_vietnamese(text: str) -> bool:
     """True when the string contains at least one Vietnamese-specific character.
 
+    Canonically equivalent inputs are tested in the same composed form.
     Useful for deciding whether a string needs Vietnamese-aware handling at
     all.
 
@@ -192,7 +193,7 @@ def is_vietnamese(text: str) -> bool:
     >>> is_vietnamese("Nguyen")
     False
     """
-    return VIETNAMESE_SPECIFIC.search(text) is not None
+    return VIETNAMESE_SPECIFIC.search(normalize(text)) is not None
 
 
 #: API-parity alias, so code can move between the Python and TypeScript ports

@@ -4,6 +4,7 @@ import {
   ETH_LOWER,
   ETH_UPPER,
   NON_ALPHANUMERIC,
+  VIETNAMESE_SPECIFIC,
 } from './unicode.js';
 
 /** Signature shared by every string-to-string transform in this package. */
@@ -153,6 +154,7 @@ export function fold(input: string): string {
 
 /**
  * True when the string contains at least one Vietnamese-specific character.
+ * Canonically equivalent inputs are tested in the same composed form.
  *
  * Useful for deciding whether a string needs Vietnamese-aware handling at
  * all. Note this is a fast heuristic, not a language detector: the common
@@ -160,5 +162,5 @@ export function fold(input: string): string {
  * return false.
  */
 export function isVietnamese(input: string): boolean {
-  return /[\u0110\u0111\u1ea0-\u1ef9]/.test(input);
+  return VIETNAMESE_SPECIFIC.test(normalize(input));
 }

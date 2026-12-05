@@ -166,6 +166,9 @@
     { "id": "isvn-007", "fn": "isVietnamese", "input": "", "expected": false },
     { "id": "isvn-008", "fn": "isVietnamese", "input": "東京", "expected": false },
     { "id": "isvn-009", "fn": "isVietnamese", "input": "café", "expected": false, "note": "é is U+00E9, outside the Vietnamese-specific block." },
-    { "id": "isvn-010", "fn": "isVietnamese", "input": "Ð", "expected": false, "note": "ETH is U+00D0, not D-WITH-STROKE." }
+    { "id": "isvn-010", "fn": "isVietnamese", "input": "Ð", "expected": false, "note": "ETH is U+00D0, not D-WITH-STROKE." },
+    { "id": "isvn-011", "fn": "isVietnamese", "input": "Nguye\u0302\u0303n", "expected": true, "note": "NFD Nguyễn writes ễ (U+1EC5) as e + U+0302 + U+0303; NFC and NFD names must take the same index path." },
+    { "id": "isvn-012", "fn": "isVietnamese", "input": "pho\u0302\u0301", "expected": true, "note": "NFD phố has no D-with-stroke to hide the false negative. Its o + U+0302 + U+0301 composes to U+1ED1." },
+    { "id": "isvn-013", "fn": "isVietnamese", "input": "cafe\u0301", "expected": false, "note": "Composing NFD café must leave the non-Vietnamese heuristic decision unchanged." }
   ]
 }
